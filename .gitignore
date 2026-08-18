@@ -1,0 +1,32 @@
+# Logs
+*.log
+logs/
+DDoS_Storm_Logs/
+
+# Reports
+*_report_*.txt
+*_report_*.pdf
+Storm_Report_*.txt
+
+# Temp files
+*.tmp
+*.temp
+/tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+
+# Python cache
+pycache/
+*.pyc
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
