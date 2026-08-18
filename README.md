@@ -1,6 +1,6 @@
 # 🔥 DDoS-Storm-Pro
 
-[![Version](https://img.shields.io/badge/version-5.0.0-red.svg)](https://github.com/Styven-Emmanuel-Dev/DDoS-Storm-Pro)
+[![Version](https://img.shields.io/badge/version-1.0.0-red.svg)](https://github.com/Styven-Emmanuel-Dev/DDoS-Storm-Pro)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Termux](https://img.shields.io/badge/Termux-Compatible-brightgreen.svg)](https://termux.com)
 [![Android](https://img.shields.io/badge/Android-Responsive-green.svg)](https://android.com)
