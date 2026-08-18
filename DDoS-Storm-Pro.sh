@@ -82,26 +82,26 @@ banner() {
     clear
     get_term_size
     
-    echo -e "${R}"
-    echo "  ██████╗ ██████╗  ██████╗ ███████╗"
-    echo "  ██╔══██╗██╔══██╗██╔═══██╗██╔════╝"
-    echo "  ██║  ██║██████╔╝██║   ██║███████╗"
-    echo "  ██║  ██║██╔══██╗██║   ██║╚════██║"
-    echo -e "  ██████╔╝██║  ██║╚██████╔╝███████║${C}"
-    echo "  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝"
+   echo -e "${R}"
+echo "  ██████╗ ██████╗  ██████╗ ███████╗"
+echo "  ██╔══██╗██╔══██╗██╔═══██╗██╔════╝"
+echo "  ██║  ██║██║  ██║██║   ██║███████╗"
+echo "  ██║  ██║██║  ██║██║   ██║╚════██║"
+echo "  ██████╔╝██████╔╝ ╚██████╔╝███████║"
+echo -e "  ╚═════╝ ╚═════╝   ╚═════╝ ╚══════╝${C}"
     echo -e "${W}╔══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${W}║${C}  PROFESSIONAL DDOS STRESS TEST - PROXY EDITION ${VERSION}  ${W}║${NC}"
+    echo -e "${W}║${C}  PROFESSIONAL DDOS TOOLKIT - PROXY EDITION ${VERSION}  ${W}${NC}"
     echo -e "${W}╚══════════════════════════════════════════════════════════════╝${NC}"
     echo ""
     echo -e "${C}┌─────────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${C}│${W} Author:  $AUTHOR${C}                                      │${NC}"
+    echo -e "${C}│${W} Author:  $AUTHOR${C}                                      ${NC}"
     echo -e "${C}│${W} Telegram: $TELEGRAM${C} │${NC}"
     echo -e "${C}│${W} GitHub:  $GITHUB${C} │${NC}"
     echo -e "${C}└─────────────────────────────────────────────────────────────┘${NC}"
     echo ""
     echo -e "${R}╔════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${R}║  ⚠️  LEGAL WARNING - USE ON OWN SYSTEMS ONLY  ⚠️         ║${NC}"
-    echo -e "${R}║  Unauthorized use is a CRIME punishable by law          ║${NC}"
+    echo -e "${R}║  ⚠️  LEGAL WARNING - USE ON OWN SYSTEMS ONLY  ⚠️         ${NC}"
+    echo -e "${R}║  Unauthorized use is a CRIME punishable by law          ${NC}"
     echo -e "${R}╚════════════════════════════════════════════════════════════╝${NC}"
     echo ""
 }
@@ -113,7 +113,7 @@ banner() {
 menu() {
     banner
     echo -e "${C}┌──────────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${C}│                    🎯 SELECT ATTACK PROFILE                  │${NC}"
+    echo -e "${C}│                    🎯 SELECT ATTACK PROFILE                  ${NC}"
     echo -e "${C}├──────────────────────────────────────────────────────────────┤${NC}"
     echo -e "${C}│${R} 1${NC}) ${R}🔥 STORM      ${GR}- All attacks combined (PROXY READY)${NC}"
     echo -e "${C}│${R} 2${NC}) ${R}⚡ LIGHTNING  ${GR}- HTTP/HTTPS flood (PROXY READY)${NC}"
@@ -122,18 +122,18 @@ menu() {
     echo -e "${C}│${R} 5${NC}) ${R}🎯 PRECISION ${GR}- Targeted attack (PROXY READY)${NC}"
     echo -e "${C}│${R} 6${NC}) ${R}📊 MONITOR   ${GR}- Live stats only${NC}"
     echo -e "${C}│${R} 7${NC}) ${R}🌐 PROXY     ${GR}- Configure proxies${NC}"
-    echo -e "${C}│${R} 0${NC}) ${G}EXIT${NC}                                                    ${C}│${NC}"
+    echo -e "${C}│${R} 0${NC}) ${G}EXIT${NC}                                                    ${C}${NC}"
     echo -e "${C}└──────────────────────────────────────────────────────────────┘${NC}"
     echo ""
     
     if [ "$USE_PROXY" = true ] && [ -n "$PROXY_LIST" ]; then
         PROXY_COUNT=$(wc -l < "$PROXY_LIST" 2>/dev/null || echo "0")
         echo -e "${G}┌──────────────────────────────────────────────────────────────┐${NC}"
-        echo -e "${G}│  🌐 PROXY STATUS: ACTIVE (${PROXY_COUNT} proxies loaded)       │${NC}"
+        echo -e "${G}│  🌐 PROXY STATUS: ACTIVE (${PROXY_COUNT} proxies loaded)       ${NC}"
         echo -e "${G}└──────────────────────────────────────────────────────────────┘${NC}"
     else
         echo -e "${Y}┌──────────────────────────────────────────────────────────────┐${NC}"
-        echo -e "${Y}│  🌐 PROXY STATUS: INACTIVE (Use option 7 to configure)      │${NC}"
+        echo -e "${Y}│  🌐 PROXY STATUS: INACTIVE (Use option 7 to configure)      ${NC}"
         echo -e "${Y}└──────────────────────────────────────────────────────────────┘${NC}"
     fi
     echo ""
@@ -147,12 +147,12 @@ menu() {
 configure_proxy() {
     banner
     echo -e "${C}┌──────────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${C}│                    🌐 PROXY CONFIGURATION                   │${NC}"
+    echo -e "${C}│                    🌐 PROXY CONFIGURATION                   ${NC}"
     echo -e "${C}├──────────────────────────────────────────────────────────────┤${NC}"
-    echo -e "${C}│  ${G}1${NC}) ${W}Use built-in proxy list${NC}                              ${C}│${NC}"
-    echo -e "${C}│  ${G}2${NC}) ${W}Load proxies from file${NC}                               ${C}│${NC}"
-    echo -e "${C}│  ${G}3${NC}) ${W}Generate random proxies${NC}                              ${C}│${NC}"
-    echo -e "${C}│  ${G}4${NC}) ${W}Disable proxies${NC}                                      ${C}│${NC}"
+    echo -e "${C}│  ${G}1${NC}) ${W}Use built-in proxy list${NC}                              ${C}${NC}"
+    echo -e "${C}│  ${G}2${NC}) ${W}Load proxies from file${NC}                               ${C}${NC}"
+    echo -e "${C}│  ${G}3${NC}) ${W}Generate random proxies${NC}                              ${C}${NC}"
+    echo -e "${C}│  ${G}4${NC}) ${W}Disable proxies${NC}                                      ${C}${NC}"
     echo -e "${C}└──────────────────────────────────────────────────────────────┘${NC}"
     echo ""
     echo -ne "${B}┌─[${W}Select${B}]─> ${NC}"
@@ -338,7 +338,7 @@ storm_attack() {
     local duration=$4
     
     echo -e "${R}╔═══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${R}║    🔥 STORM ATTACK - MAXIMUM AGGRESSION (PROXY ENABLED)    ║${NC}"
+    echo -e "${R}║    🔥 STORM ATTACK - MAXIMUM AGGRESSION (PROXY ENABLED)    ${NC}"
     echo -e "${R}╚═══════════════════════════════════════════════════════════════╝${NC}"
     
     local end_time=$((SECONDS + duration))
@@ -410,7 +410,7 @@ lightning_attack() {
     local duration=$3
     
     echo -e "${Y}╔═══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${Y}║    ⚡ LIGHTNING ATTACK - HTTP/HTTPS FLOOD (PROXY READY)    ║${NC}"
+    echo -e "${Y}║    ⚡ LIGHTNING ATTACK - HTTP/HTTPS FLOOD (PROXY READY)    ${NC}"
     echo -e "${Y}╚═══════════════════════════════════════════════════════════════╝${NC}"
     
     local end_time=$((SECONDS + duration))
@@ -447,7 +447,7 @@ tornado_attack() {
     local duration=$4
     
     echo -e "${C}╔═══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${C}║           🌀 TORNADO ATTACK - UDP AMPLIFICATION             ║${NC}"
+    echo -e "${C}║           🌀 TORNADO ATTACK - UDP AMPLIFICATION             ${NC}"
     echo -e "${C}╚═══════════════════════════════════════════════════════════════╝${NC}"
     
     local end_time=$((SECONDS + duration))
@@ -476,7 +476,7 @@ apocalypse_attack() {
     local duration=$4
     
     echo -e "${R}╔═══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${R}║        💀 APOCALYPSE ATTACK - SYN + SLOWLORIS               ║${NC}"
+    echo -e "${R}║        💀 APOCALYPSE ATTACK - SYN + SLOWLORIS               ${NC}"
     echo -e "${R}╚═══════════════════════════════════════════════════════════════╝${NC}"
     
     local end_time=$((SECONDS + duration))
@@ -518,7 +518,7 @@ precision_attack() {
     local duration=$3
     
     echo -e "${P}╔═══════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${P}║        🎯 PRECISION ATTACK - SMART TARGETING (PROXY)       ║${NC}"
+    echo -e "${P}║        🎯 PRECISION ATTACK - SMART TARGETING (PROXY)       ${NC}"
     echo -e "${P}╚═══════════════════════════════════════════════════════════════╝${NC}"
     
     echo -e "${B}[*] Scanning for weak points...${NC}"
@@ -555,24 +555,24 @@ precision_attack() {
 monitor_live() {
     banner
     echo -e "${B}┌──────────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${B}│                    📊 LIVE MONITORING                       │${NC}"
+    echo -e "${B}│                    📊 LIVE MONITORING                       ${NC}"
     echo -e "${B}├──────────────────────────────────────────────────────────────┤${NC}"
     
     while true; do
         clear
         banner
         echo -e "${C}┌──────────────────────────────────────────────────────────────┐${NC}"
-        echo -e "${C}│                    📊 LIVE STATS                           │${NC}"
+        echo -e "${C}│                    📊 LIVE STATS                           ${NC}"
         echo -e "${C}├──────────────────────────────────────────────────────────────┤${NC}"
         
         CPU=$(top -bn1 | grep "Cpu(s)" | awk '{print $2}' | cut -d'%' -f1)
-        echo -e "${B}│${W} CPU:  ${Y}$CPU%${NC}                                                    ${B}│${NC}"
+        echo -e "${B}│${W} CPU:  ${Y}$CPU%${NC}                                                    ${B}${NC}"
         
         MEM=$(free -m | awk '/Mem:/ {printf "%.1f", $3/$2 * 100}')
-        echo -e "${B}│${W} RAM:  ${Y}$MEM%${NC}                                                    ${B}│${NC}"
+        echo -e "${B}│${W} RAM:  ${Y}$MEM%${NC}                                                    ${B}${NC}"
         
         CONNS=$(netstat -an | grep -c "ESTABLISHED" 2>/dev/null)
-        echo -e "${B}│${W} Connections: ${R}$CONNS${NC}                                            ${B}│${NC}"
+        echo -e "${B}│${W} Connections: ${R}$CONNS${NC}                                            ${B}${NC}"
         
         echo -e "${C}└──────────────────────────────────────────────────────────────┘${NC}"
         sleep 2
@@ -590,17 +590,20 @@ generate_report() {
     local duration=$4
     
     cat > "$REPORT" << EOF
-╔═══════════════════════════════════════════════════════════════════════╗
-║  ██████╗ ██████╗  ██████╗ ███████╗    ███████╗████████╗ ██████╗      ║
-║  ██╔══██╗██╔══██╗██╔═══██╗██╔════╝    ██╔════╝╚══██╔══╝██╔═══██╗     ║
-║  ██║  ██║██████╔╝██║   ██║███████╗    ███████╗   ██║   ██║   ██║     ║
-║  ██║  ██║██╔══██╗██║   ██║╚════██║    ╚════██║   ██║   ██║   ██║     ║
-║  ██████╔╝██║  ██║╚██████╔╝███████║    ███████║   ██║   ╚██████╔╝     ║
-║  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝    ╚══════╝   ╚═╝    ╚═════╝      ║
-║                                                                    ║
-║  PROFESSIONAL DDOS STRESS TEST REPORT                              ║
-║  Version: $VERSION | Date: $(date)                                ║
-╚═══════════════════════════════════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════╗
+║                                          
+║  ██████╗ ██████╗  ██████╗ ███████╗      
+║  ██╔══██╗██╔══██╗██╔═══██╗██╔════╝      
+║  ██║  ██║██║  ██║██║   ██║███████╗      
+║  ██║  ██║██║  ██║██║   ██║╚════██║      
+║  ██████╔╝██████╔╝╚██████╔╝███████║      
+║  ╚═════╝ ╚═════╝  ╚═════╝ ╚══════╝      
+║     PROFESSIONAL DDOS REPORT 
+║
+║  VERSION : $VERSION                      
+║  DATE    : $(date)                       
+║                                          
+╚════════════════════════════════════════════════════════════════════╝
 
 ═══════════════════════════════════════════════════════════════════════
   TARGET INFORMATION
@@ -620,7 +623,7 @@ generate_report() {
   GitHub:     $GITHUB
   License:    MIT - Educational & Authorized Use Only
   
-  ⚠️  This test was conducted on OWNED infrastructure with
+  ⚠️  This attack was conducted on OWNED infrastructure with
      explicit authorization. Unauthorized use is illegal.
 
 ═══════════════════════════════════════════════════════════════════════
@@ -713,10 +716,10 @@ main() {
                 fi
                 
                 echo -e "\n${R}╔════════════════════════════════════════════════════════════╗${NC}"
-                echo -e "${R}║  🚨 FINAL CONFIRMATION - REAL DDOS ATTACK             ║${NC}"
-                echo -e "${R}║  Target:   $TARGET:$PORT                                 ║${NC}"
-                [ "$CHOICE" != "6" ] && echo -e "${R}║  Threads:  $THREADS                                     ║${NC}"
-                [ "$CHOICE" != "6" ] && echo -e "${R}║  Duration: ${DURATION}s                                    ║${NC}"
+                echo -e "${R}║  🚨 FINAL CONFIRMATION - REAL DDOS ATTACK             ${NC}"
+                echo -e "${R}║  Target:   $TARGET:$PORT                                 ${NC}"
+                [ "$CHOICE" != "6" ] && echo -e "${R}║  Threads:  $THREADS                                     ${NC}"
+                [ "$CHOICE" != "6" ] && echo -e "${R}║  Duration: ${DURATION}s                                    ${NC}"
                 echo -e "${R}║  Proxy:    $( [ "$USE_PROXY" = true ] && echo "ENABLED" || echo "DISABLED" )${NC}"
                 echo -e "${R}╚════════════════════════════════════════════════════════════╝${NC}"
                 
